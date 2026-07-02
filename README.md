@@ -30,6 +30,9 @@ pd-based-loan-portfolio-screening-lendingclub/
 |-- notebooks/
 |   |-- loan_risk_screening_policy.ipynb
 |
+|-- reports/
+|   |-- figures/
+|
 |-- src/
     |-- data_preparation.py
     |-- modeling.py
@@ -81,6 +84,14 @@ Or run the script:
 ```bash
 python loan_risk_screening_policy.py
 ```
+
+When the script is executed, it also saves the main figures in:
+
+```text
+reports/figures/
+```
+
+The saved figures include historical default rate, ROC curve, calibration curve, PD distribution by default status, Random Forest feature importance, policy trade-off, expected loss/profit by policy and stressed PD distribution.
 
 ## Limitations
 

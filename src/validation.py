@@ -96,10 +96,11 @@ def make_calibration_table(data_test):
     return calibration_table
 
 
-def plot_roc_curves(data_test):
+def plot_roc_curves(data_test, save_path=None):
     """Plot ROC curves for Logit, Probit and Random Forest."""
     y_true = data_test["Default"]
 
+    plt.figure(figsize=(7, 5))
     fpr_logit, tpr_logit, _ = roc_curve(y_true, data_test["PD_logit"])
     fpr_probit, tpr_probit, _ = roc_curve(y_true, data_test["PD_probit"])
     fpr_rf, tpr_rf, _ = roc_curve(y_true, data_test["PD_rf"])
@@ -111,13 +112,15 @@ def plot_roc_curves(data_test):
     plt.xlabel("False positive rate")
     plt.ylabel("True positive rate")
     plt.legend(loc="best")
-    plt.show()
+    plt.tight_layout()
+    _save_or_show(save_path)
 
 
-def plot_calibration_curves(data_test):
+def plot_calibration_curves(data_test, save_path=None):
     """Plot calibration curves for the three models."""
     y_true = data_test["Default"]
 
+    plt.figure(figsize=(7, 5))
     fop_logit, mpv_logit = calibration_curve(y_true, data_test["PD_logit"], n_bins=10, strategy="quantile")
     fop_probit, mpv_probit = calibration_curve(y_true, data_test["PD_probit"], n_bins=10, strategy="quantile")
     fop_rf, mpv_rf = calibration_curve(y_true, data_test["PD_rf"], n_bins=10, strategy="quantile")
@@ -129,5 +132,13 @@ def plot_calibration_curves(data_test):
     plt.xlabel("Mean predicted PD")
     plt.ylabel("Observed default rate")
     plt.legend(loc="best")
-    plt.show()
+    plt.tight_layout()
+    _save_or_show(save_path)
 
+
+def _save_or_show(save_path):
+    if save_path is None:
+        plt.show()
+    else:
+        plt.savefig(save_path, dpi=150, bbox_inches="tight")
+        plt.close()

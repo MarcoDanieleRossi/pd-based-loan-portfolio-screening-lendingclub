@@ -47,11 +47,17 @@ def _policy_summary(data_test, policy_column, policy_name):
     })
 
 
-def plot_policy_tradeoff(policy_table):
+def plot_policy_tradeoff(policy_table, save_path=None):
     """Plot selection rate and observed default rate for the policy table."""
+    plt.figure(figsize=(7, 5))
     plt.plot(policy_table["Policy"], policy_table["Selection rate"], marker="o", label="Selection rate")
     plt.plot(policy_table["Policy"], policy_table["Observed default rate"], marker="o", label="Observed default rate")
     plt.ylabel("Rate")
     plt.legend(loc="best")
-    plt.show()
+    plt.tight_layout()
 
+    if save_path is None:
+        plt.show()
+    else:
+        plt.savefig(save_path, dpi=150, bbox_inches="tight")
+        plt.close()
